@@ -29,6 +29,14 @@ Built with Python, Arduino, MPV and Flask.
 - **Live Updates:** Displays current, previous and upcoming lyrics on the dashboard.
 - **Serial Communication:** Sends lyric updates from Python to Arduino over USB.
 
+
+## 🎬 Project Demonstration
+
+Watch the Arduino Lyrics Player in action:
+
+[▶ Watch Demo Video](demo/demo.mp4)
+
+
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
