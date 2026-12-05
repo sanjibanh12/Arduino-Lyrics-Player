@@ -1,44 +1,57 @@
-# Arduino Lyrics Player
 
-A hardware and software project that displays synchronized song lyrics
-on an Arduino-powered 16x2 LCD while music plays through MPV.
+# Arduino Lyrics Player 🎵
 
-The project combines Python, MPV, LRCLIB, Arduino UNO and a local
-Flask web dashboard.
+A hardware-software integrated lyrics player that displays synchronized song lyrics on a physical **16×2 LCD** using an **Arduino UNO**, while providing a live desktop dashboard.
 
-## Features
+Built with Python, Arduino, MPV and Flask.
 
-- Synchronized lyrics retrieval using LRCLIB.
-- MPV playback integration through its IPC interface.
-- Romanized Hindi lyrics support.
-- Arduino UNO and 16x2 LCD lyrics display.
-- Live desktop dashboard built with Flask, HTML, CSS and JavaScript.
-- Playback status and controls through the dashboard.
-- Automatic LCD updates through serial communication.
+<p align="center">
+  <img src="screenshots/dashboard.png" width="85%" alt="Arduino Lyrics Player dashboard">
+</p>
 
-## Project Architecture
+<p align="center">
+  <em>Live desktop dashboard</em>
+</p>
 
-MPV Player
-    |
-    v
-Python Lyrics Engine
-    |
-    +------> LRCLIB API
-    |
-    +------> Arduino UNO ------> 16x2 LCD
-    |
-    +------> Flask Dashboard --> Firefox / Web Browser
+## Hardware Demonstration
 
-## Hardware Requirements
+<p align="center">
+  <img src="screenshots/hardware.jpg" width="65%" alt="Arduino UNO and 16x2 LCD hardware setup">
+</p>
+
+## ✨ Features
+
+- **Synchronized Lyrics:** Retrieves synchronized lyrics using the LRCLIB API.
+- **Physical Lyrics Display:** Displays lyrics on an Arduino UNO-powered 16×2 LCD.
+- **Hindi Transliteration:** Converts Hindi Devanagari lyrics into Romanized Hindi.
+- **MPV Integration:** Communicates with MPV through its IPC interface.
+- **Desktop Dashboard:** Local web interface built using Flask, HTML, CSS and JavaScript.
+- **Live Updates:** Displays current, previous and upcoming lyrics on the dashboard.
+- **Serial Communication:** Sends lyric updates from Python to Arduino over USB.
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Main lyrics engine |
+| Arduino UNO | Hardware controller |
+| C++ | Arduino firmware |
+| MPV | Media playback |
+| Flask | Local web backend |
+| HTML, CSS, JavaScript | Desktop dashboard |
+| LRCLIB API | Synchronized lyrics |
+| PySerial | Serial communication |
+
+## 🔌 Hardware Requirements
 
 - Arduino UNO
-- 16x2 LCD display
+- 16×2 LCD
 - 10k potentiometer for LCD contrast
-- Resistor for LCD backlight (as required by the display)
 - Jumper wires
 - USB cable
+- Suitable LCD backlight resistor
 
-## LCD Wiring
+## 🔧 LCD Wiring
 
 | LCD Pin | Arduino UNO |
 |---|---|
@@ -52,96 +65,151 @@ Python Lyrics Engine
 | VDD | 5V |
 | RW | GND |
 | V0 | Potentiometer wiper |
-| LED+ | 5V through suitable resistor |
+| LED+ | 5V through resistor |
 | LED- | GND |
 
-## Software Requirements
+## 🏗️ Architecture
 
-- Python 3
-- MPV media player
-- yt-dlp
-- Arduino IDE
-- Firefox or another modern browser
+```text
+             MPV Media Player
+                    |
+                    v
+             Python Lyrics Engine
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+     LRCLIB API          Flask Backend
+          |                   |
+          v                   v
+     Lyrics Selection    Web Dashboard
+          |
+          v
+      USB Serial
+          |
+          v
+      Arduino UNO
+          |
+          v
+       16×2 LCD
+```
 
-## Installation
+## 🚀 Installation
 
-Clone the repository:
+### 1. Clone the repository
 
-    git clone https://github.com/YOUR_USERNAME/Arduino-Lyrics-Player.git
-    cd Arduino-Lyrics-Player
+```bash
+git clone https://github.com/sanjibanh12/Arduino-Lyrics-Player.git
+cd Arduino-Lyrics-Player
+```
 
-Create a virtual environment:
+### 2. Create a Python environment
 
-    python -m venv .venv
-    source .venv/bin/activate
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
 
-Install Python dependencies:
+### 3. Install dependencies
 
-    pip install -r requirements.txt
+```bash
+pip install -r requirements.txt
+```
 
-Configure MPV IPC by adding this to:
+### 4. Install system software
 
-    ~/.config/mpv/mpv.conf
+Install MPV and yt-dlp using your Linux distribution's package manager.
 
-    input-ipc-server=/tmp/mpvsocket
+### 5. Configure MPV IPC
 
-Upload the Arduino sketch:
+Add the following to `~/.config/mpv/mpv.conf`:
 
-    arduino/lcd_lyrics_player/lcd_lyrics_player.ino
+```ini
+input-ipc-server=/tmp/mpvsocket
+```
 
-Connect the Arduino and LCD.
+### 6. Upload Arduino firmware
 
-## Running the Application
+Open:
 
-Start MPV with its IPC configuration and play a song.
+`arduino/lcd_lyrics_player/lcd_lyrics_player.ino`
 
-Start the lyrics engine:
+Upload it to your Arduino UNO using Arduino IDE.
 
-    python mpv_lyrics_player.py
+Connect the LCD according to the wiring table.
 
-In another terminal, start the dashboard:
+### 7. Start the lyrics engine
 
-    cd web_interface
-    python app.py
+```bash
+python mpv_lyrics_player.py
+```
 
-Open the dashboard:
+### 8. Start the dashboard
 
-    http://127.0.0.1:5000/
+Open another terminal:
 
-## Project Structure
+```bash
+cd web_interface
+python app.py
+```
 
-    Arduino-Lyrics-Player/
-    ├── arduino/
-    │   └── lcd_lyrics_player/
-    │       └── lcd_lyrics_player.ino
-    ├── docs/
-    ├── firefox-extension/
-    ├── screenshots/
-    ├── tests/
-    ├── web_interface/
-    │   ├── static/
-    │   ├── templates/
-    │   └── app.py
-    ├── mpv_lyrics_player.py
-    ├── requirements.txt
-    ├── .gitignore
-    └── README.md
+Open your browser:
 
-## Current Limitations
+http://127.0.0.1:5000/
 
-- Lyrics availability and synchronization depend on LRCLIB results.
-- Some songs or alternate versions may not have accurate synchronized lyrics.
-- The current hardware display is limited to 16 characters per line.
-- The application currently targets a local desktop environment.
+## 📁 Project Structure
 
-## Future Improvements
+```text
+Arduino-Lyrics-Player/
+│
+├── arduino/
+│   └── lcd_lyrics_player/
+│       └── lcd_lyrics_player.ino
+│
+├── docs/
+│   └── ARCHITECTURE.md
+│
+├── firefox-extension/
+│
+├── screenshots/
+│   ├── dashboard.png
+│   └── hardware.jpg
+│
+├── web_interface/
+│   ├── static/
+│   │   ├── css/
+│   │   └── js/
+│   ├── templates/
+│   └── app.py
+│
+├── mpv_lyrics_player.py
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
 
-- Improve song and version matching.
-- Improve lyric synchronization accuracy.
-- Add more language support.
+## ⚠️ Current Limitations
+
+- Lyrics availability depends on LRCLIB.
+- Synchronization accuracy depends on the selected song version and source timestamps.
+- The LCD is limited to 16 characters per line.
+- The application is currently designed for local desktop use.
+
+## 🔮 Future Improvements
+
+- Improve song-version matching and lyric synchronization.
+- Add support for more languages and scripts.
 - Improve dashboard customization.
-- Add installation and setup automation.
+- Add automatic setup and installation.
+- Expand hardware display options.
 
-## License
+## 👨‍💻 Author
 
-MIT License. See LICENSE for details.
+**Sanjib**
+
+GitHub: [@sanjibanh12](https://github.com/sanjibanh12)
+
+## 📄 License
+
+Distributed under the MIT License. See [LICENSE](LICENSE).
+
