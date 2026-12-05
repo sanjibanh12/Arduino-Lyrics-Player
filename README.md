@@ -205,7 +205,7 @@ Arduino-Lyrics-Player/
 
 ## 👨‍💻 Author
 
-**Sanjiban**
+**Sanjiban Hembram**
 
 GitHub: [@sanjibanh12](https://github.com/sanjibanh12)
 
