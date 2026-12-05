@@ -1,0 +1,27 @@
+
+{
+  "manifest_version": 3,
+  "name": "Arduino Lyrics Sync",
+  "version": "1.0",
+  "description": "Synchronizes YouTube playback with an Arduino LCD.",
+  "permissions": [],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "arduino-lyrics-sync@example.local"
+    }
+  }
+}
+

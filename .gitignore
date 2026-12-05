@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Runtime data
+web_interface/lyrics_state.json
+*.log
+*.tmp
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Backups
+backup/
+*_backup.py
+*_before_*.py
+
+# Build and test artifacts
+.pytest_cache/
+.mypy_cache/
+.coverage
+dist/
+build/
